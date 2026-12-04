@@ -24,7 +24,7 @@ my-video.zip
 
 ## التثبيت على ويندوز
 
-- من تبويب **Actions** في GitHub، افتح آخر تشغيل لـ `build` على `main` ونزّل `StickStudio-Windows`. جواه:
+- من صفحة **Releases** في GitHub نزّل آخر نسخة. فيها:
   - `StickStudio-Setup-x.y.z.exe`: ملف تثبيت عادي.
   - `StickStudio-Portable-x.y.z.exe`: يشتغل على طول من غير تثبيت.
 - أو ابنيه بنفسك على ويندوز:
