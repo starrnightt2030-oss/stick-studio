@@ -36,12 +36,15 @@ jobs:
         with:
           name: StickStudio-Windows
           path: release/*.exe
-      # لما يتعمل tag (v0.1.0 مثلًا) الملفات بتتحط في صفحة Releases للتحميل المباشر
-      - if: startsWith(github.ref, 'refs/tags/v')
+      # كل نسخة على main بتترفع على صفحة Releases، فرابط آخر نسخة ثابت دايمًا
+      - if: github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
           files: release/*.exe
-          name: ستوديو ستيك ${{ github.ref_name }}
+          tag_name: ${{ startsWith(github.ref, 'refs/tags/v') && github.ref_name || 'latest' }}
+          target_commitish: ${{ github.sha }}
+          name: ستوديو ستيك ${{ startsWith(github.ref, 'refs/tags/v') && github.ref_name || '(آخر نسخة)' }}
+          make_latest: true
           body: |
             - StickStudio-Setup: ملف تثبيت عادي
             - StickStudio-Portable: يشتغل على طول من غير تثبيت
