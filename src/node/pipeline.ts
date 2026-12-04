@@ -66,7 +66,8 @@ export async function exportProject(o: ExportOptions) {
     if (!enc.stdin.write(buf)) enc.stdin.once('drain', () => res()); else res();
     enc.stdin.once('error', rej);
   });
-  await o.renderFrames(audio, write);
+  try { await o.renderFrames(audio, write); }
+  catch (e) { enc.kill('SIGKILL'); await finished.catch(() => {}); throw e; }
   enc.stdin.end();
   await finished;
 

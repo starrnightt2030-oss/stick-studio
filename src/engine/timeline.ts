@@ -101,3 +101,19 @@ export function toSrt(captions: Caption[]): string {
   };
   return captions.map((c, i) => `${i + 1}\n${ts(c.start)} --> ${ts(c.end)}\n${c.text}\n`).join('\n');
 }
+
+/** يقسّم ملف تعليق واحد على المشاهد بنسبة طول الكلام في كل مشهد. */
+export function splitSingleFile(project: Project, fileDuration: number): { map: AudioMap; offsets: Record<string, number> } {
+  const weights = project.scenes.map((s) => Math.max(0.2, estimateSpeech(s.narration)));
+  const sum = weights.reduce((a, b) => a + b, 0);
+  const map: AudioMap = {};
+  const offsets: Record<string, number> = {};
+  let acc = 0;
+  project.scenes.forEach((s, i) => {
+    const d = (weights[i] / sum) * fileDuration;
+    map[s.id] = { duration: d, words: [] };
+    offsets[s.id] = acc;
+    acc += d;
+  });
+  return { map, offsets };
+}

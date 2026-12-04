@@ -31,6 +31,14 @@ function toBlob(q: number): Promise<Blob> {
   return new Promise((res) => canvas.toBlob((b) => res(b!), 'image/jpeg', q));
 }
 
+/** نسخة متزامنة: toBlob بيتأخر جدًا في النوافذ المخفية لأنه بيستنى وقت فراغ. */
+function jpegBytes(q: number): ArrayBuffer {
+  const s = atob(canvas.toDataURL('image/jpeg', q).slice(23));
+  const out = new Uint8Array(s.length);
+  for (let i = 0; i < s.length; i++) out[i] = s.charCodeAt(i);
+  return out.buffer;
+}
+
 async function b64(blob: Blob) {
   const buf = new Uint8Array(await blob.arrayBuffer());
   let s = '';
@@ -57,9 +65,8 @@ window.studioRender = {
     const n = Math.max(1, Math.round((end - from) * f));
     for (let i = 0; i < n; i++) {
       drawFrame(ctx, prep, from + i / f, assets);
-      const blob = await toBlob(quality);
-      if (window.renderBridge) await window.renderBridge.pushFrame(await blob.arrayBuffer());
-      else if (window.__pushFrame) await window.__pushFrame(await b64(blob));
+      if (window.renderBridge) await window.renderBridge.pushFrame(jpegBytes(quality));
+      else if (window.__pushFrame) await window.__pushFrame(await b64(await toBlob(quality)));
       window.renderBridge?.progress?.(i + 1, n);
     }
     return n;

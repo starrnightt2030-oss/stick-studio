@@ -1,5 +1,5 @@
 import type { AudioMap, Project } from '../engine/schema';
-import { AUDIO_LEAD, buildTimeline, estimateSpeech } from '../engine/timeline';
+import { AUDIO_LEAD, buildTimeline, splitSingleFile } from '../engine/timeline';
 import { probeDuration, run } from './ffmpeg';
 
 /**
@@ -7,19 +7,7 @@ import { probeDuration, run } from './ffmpeg';
  * لحد ما نضيف التحليل بـ Whisper، بنقسّمه على المشاهد بنسبة طول الكلام في كل مشهد.
  */
 export function audioMapFromSingleFile(project: Project, file: string): { map: AudioMap; offsets: Record<string, number> } {
-  const total = probeDuration(file);
-  const weights = project.scenes.map((s) => Math.max(0.2, estimateSpeech(s.narration)));
-  const sum = weights.reduce((a, b) => a + b, 0);
-  const map: AudioMap = {};
-  const offsets: Record<string, number> = {};
-  let acc = 0;
-  project.scenes.forEach((s, i) => {
-    const d = (weights[i] / sum) * total;
-    map[s.id] = { duration: d, words: [] };
-    offsets[s.id] = acc;
-    acc += d;
-  });
-  return { map, offsets };
+  return splitSingleFile(project, probeDuration(file));
 }
 
 export interface MixInput { project: Project; audio: AudioMap; sfx: Record<string, string>; musicFile?: string; singleNarration?: string; out: string }

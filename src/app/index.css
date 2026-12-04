@@ -1,0 +1,12 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: dark; }
+html, body, #root { height: 100%; }
+body { @apply bg-bg text-fg font-sans antialiased; margin: 0; overflow: hidden; }
+* { scrollbar-width: thin; scrollbar-color: #2A2A32 transparent; }
+::selection { background: #F5A52455; }
+input[type=number]::-webkit-inner-spin-button { opacity: .4; }
+.font-display { letter-spacing: -0.01em; }
+.checker { background-image: radial-gradient(#ffffff0d 1px, transparent 1px); background-size: 14px 14px; }
