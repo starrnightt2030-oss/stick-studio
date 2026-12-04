@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "title": "ليه بنأجّل الحاجات المهمة؟",
+  "ratio": "16:9",
+  "fps": 30,
+  "theme": "classic",
+  "font": "Readex Pro",
+  "voice": { "mode": "edge", "voiceId": "ar-EG-SalmaNeural", "rate": "+0%" },
+  "music": { "file": "ambient", "volume": 0.1 },
+  "scenes": [
+    {
+      "id": "s1", "type": "kinetic", "title": "الافتتاحية",
+      "narration": "كلنا عندنا حاجة مهمة، وكلنا بنقول هعملها بعدين.",
+      "kinetic": { "kicker": "سؤال النهارده", "main": "ليه بنأجّل؟", "sub": "وإزاي نبطّل في 3 خطوات", "palette": "yellow" },
+      "sfx": [{ "kind": "boom", "at": 0.25 }]
+    },
+    {
+      "id": "s2", "type": "stick", "title": "خمس دقايق بس", "background": "room",
+      "narration": "قعدت أقول هبدأ بعد خمس دقايق، والموبايل في إيدي.",
+      "characters": [{ "id": "hero", "look": "cap", "pose": "sit", "emotion": "happy", "action": "idle", "x": 0.38 }],
+      "props": [{ "kind": "couch", "x": 0.38, "y": 0.7, "scale": 1.1, "enter": "none" }, { "kind": "phone", "x": 0.47, "y": 0.52, "scale": 0.55, "accent": true, "enter": "pop", "at": 0.6 }, { "kind": "clock", "x": 0.75, "y": 0.35, "scale": 1, "enter": "pop", "at": 0.4 }],
+      "text": { "content": "5 دقايق بس…", "kind": "keyword", "anim": "slam", "pos": "top-right", "at": 0.5 },
+      "sfx": [{ "kind": "click", "at": 0.7 }]
+    },
+    {
+      "id": "s3", "type": "stick", "title": "الوقت ضاع",
+      "narration": "وفجأة بصّيت لقيت ساعة كاملة عدّت.",
+      "characters": [{ "id": "hero", "look": "cap", "pose": "stand", "toPose": "shock", "emotion": "shock", "action": "idle", "x": 0.32 }],
+      "props": [{ "kind": "clock", "x": 0.7, "y": 0.45, "scale": 1.6, "enter": "pop", "at": 0.3 }, { "kind": "bell", "x": 0.86, "y": 0.25, "scale": 0.6, "accent": true, "enter": "pop", "at": 1.0 }],
+      "text": { "content": "ساعة ضاعت!", "kind": "headline", "anim": "pop", "pos": "top", "at": 1.2 },
+      "sfx": [{ "kind": "notify", "at": 1.0 }, { "kind": "ding", "at": 1.6 }]
+    },
+    {
+      "id": "s4", "type": "whiteboard", "title": "المخ بيهرب",
+      "narration": "المشكلة مش كسل. المهمة الكبيرة بتحسسك بالضغط، فالمخ بيهرب لحاجة أسهل.",
+      "whiteboard": { "title": "إزاي التأجيل بيحصل؟", "layout": "flow", "items": [{ "icon": "target", "label": "مهمة كبيرة" }, { "icon": "brain", "label": "إحساس بالضغط" }, { "icon": "phone", "label": "هروب لحاجة أسهل" }] },
+      "sfx": [{ "kind": "whoosh", "at": 0.2 }]
+    },
+    {
+      "id": "s5", "type": "chart", "title": "الوقت الضايع",
+      "narration": "ولو جمعت الدقايق دي، ممكن توصل لساعتين في اليوم.",
+      "chart": { "title": "الوقت الضايع يوميًا", "kind": "bar", "unit": "دقيقة", "items": [{ "label": "الصبح", "value": 25 }, { "label": "الضهر", "value": 35 }, { "label": "العصر", "value": 20 }, { "label": "بالليل", "value": 40 }], "highlight": 3 },
+      "sfx": [{ "kind": "pop", "at": 0.5 }, { "kind": "pop", "at": 0.8 }, { "kind": "pop", "at": 1.1 }, { "kind": "ding", "at": 1.4 }]
+    },
+    {
+      "id": "s6", "type": "stick", "title": "قاعدة الدقيقتين", "background": "classroom",
+      "narration": "الحل؟ ابدأ بخطوة صغيرة تاخد دقيقتين بس، والباقي هيمشي لوحده.",
+      "characters": [{ "id": "hero", "look": "glasses", "pose": "point", "emotion": "happy", "action": "talk", "x": 0.25 }],
+      "props": [{ "kind": "check", "x": 0.62, "y": 0.42, "scale": 1.2, "accent": true, "enter": "draw", "at": 1.0 }],
+      "text": { "content": "قاعدة الدقيقتين", "kind": "keyword", "anim": "type", "pos": "top-right", "at": 0.4 }
+    },
+    {
+      "id": "s7", "type": "stick", "title": "الختام",
+      "narration": "جرّبها النهارده، وقولّي في الكومنتات عملت إيه.",
+      "characters": [{ "id": "hero", "look": "cap", "pose": "cheer", "emotion": "laugh", "action": "jump", "x": 0.4 }, { "id": "friend", "look": "hijab", "pose": "wave", "emotion": "happy", "action": "idle", "x": 0.66, "facing": -1 }],
+      "props": [{ "kind": "trophy", "x": 0.84, "y": 0.3, "scale": 0.9, "accent": true, "enter": "pop", "at": 0.8 }],
+      "text": { "content": "ابدأ دلوقتي", "kind": "big", "anim": "slam", "pos": "top", "at": 0.5 },
+      "sfx": [{ "kind": "ding", "at": 0.8 }]
+    }
+  ]
+}
